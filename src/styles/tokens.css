@@ -1,0 +1,55 @@
+:root {
+  /* Fundo */
+  --bg-0: #0d0820;
+  --bg-1: #140d30;
+  --bg-2: #1c1342;
+
+  /* Superfícies (cartões) */
+  --surface: #251a56;
+  --surface-2: #2f2268;
+  --surface-3: #3a2b7d;
+  --surface-light: #f4f1ff;
+  --border: rgba(185, 166, 255, 0.14);
+  --border-strong: rgba(185, 166, 255, 0.28);
+
+  /* Marca */
+  --primary: #7c5cff;
+  --primary-hover: #8d71ff;
+  --primary-soft: rgba(124, 92, 255, 0.18);
+  --lilac: #b9a6ff;
+  --lilac-2: #d9cfff;
+
+  /* Texto */
+  --text: #f3f0ff;
+  --text-muted: #a99fd6;
+  --text-dim: #7c72ab;
+  --text-on-light: #1c1342;
+
+  /* Estados */
+  --success: #4fd1a5;
+  --warning: #ffc861;
+  --danger: #ff6b8b;
+  --danger-soft: rgba(255, 107, 139, 0.15);
+
+  /* Prioridades */
+  --prio-low: #7dd3fc;
+  --prio-medium: #ffc861;
+  --prio-high: #ff6b8b;
+
+  /* Forma */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --shadow: 0 10px 30px -12px rgba(5, 2, 20, 0.7);
+  --shadow-lg: 0 24px 60px -20px rgba(5, 2, 20, 0.85);
+  --ring: 0 0 0 3px rgba(124, 92, 255, 0.45);
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 140ms;
+  --normal: 240ms;
+
+  --font: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --content-width: 960px;
+}

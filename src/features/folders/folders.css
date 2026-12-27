@@ -1,0 +1,181 @@
+/* ---------- Cabeçalho da tela inicial ---------- */
+.home-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  animation: fade-up var(--normal) var(--ease) both;
+}
+.home-hello { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.home-hello h1 { font-size: clamp(22px, 5vw, 30px); line-height: 1.2; overflow-wrap: anywhere; }
+.home-date { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--text-muted); font-size: 14px; }
+.avatar {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--lilac));
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.22), 0 10px 24px -10px rgba(124, 92, 255, 0.9);
+}
+.name-nudge {
+  display: block;
+  margin: -12px 0 24px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 14px;
+  transition: background var(--fast);
+}
+.name-nudge strong { color: var(--lilac-2); }
+.name-nudge:hover { background: rgba(124, 92, 255, 0.26); }
+
+.home-section { display: grid; gap: 16px; }
+.section-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-strong); }
+.section-head h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lilac-2); }
+.count-pill { padding: 1px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--lilac); font-size: 12.5px; font-weight: 700; }
+
+.search-box { position: relative; }
+.search-box svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-dim); pointer-events: none; }
+.search-box .input { padding-left: 42px; border-radius: 999px; }
+
+.muted-center { text-align: center; color: var(--text-muted); padding: 12px; }
+
+/* ---------- Ícone da pasta ---------- */
+.folder-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--folder-color);
+  background: color-mix(in srgb, var(--folder-color) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--folder-color) 35%, transparent);
+}
+.folder-icon-sm { width: 30px; height: 30px; border-radius: 10px; }
+.folder-icon-md { width: 48px; height: 48px; border-radius: 15px; }
+.folder-icon-lg { width: 60px; height: 60px; border-radius: 19px; }
+
+/* ---------- Grade de pastas ---------- */
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (min-width: 640px) { .folder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 900px) { .folder-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.folder-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--folder-color) 24%, var(--surface)) 0%, var(--surface) 70%);
+  border: 1px solid color-mix(in srgb, var(--folder-color) 28%, transparent);
+  box-shadow: var(--shadow);
+  transition: transform var(--normal) var(--ease), box-shadow var(--normal) var(--ease), border-color var(--normal);
+}
+.folder-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--folder-color) 55%, transparent);
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--folder-color) 60%, black);
+}
+.folder-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 150px;
+  padding: 18px;
+  border-radius: inherit;
+}
+.folder-card-link .folder-icon { margin-bottom: 8px; }
+.folder-card-name { font-size: 16.5px; line-height: 1.25; overflow-wrap: anywhere; padding-right: 6px; }
+.folder-card-meta { font-size: 13px; color: var(--text-muted); margin-top: auto; }
+.folder-card .progress { height: 5px; margin-top: 4px; }
+.folder-card-menu { position: absolute; top: 10px; right: 8px; }
+
+.folder-add {
+  min-height: 150px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed var(--border-strong);
+  background: rgba(37, 26, 86, 0.3);
+  color: var(--lilac);
+  font-weight: 600;
+  transition: background var(--fast), border-color var(--fast), transform var(--normal) var(--ease);
+}
+.folder-add:hover { background: var(--primary-soft); border-color: var(--lilac); transform: translateY(-3px); }
+
+/* ---------- Sugestões ---------- */
+.suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.suggestion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--fast), transform var(--fast);
+}
+.suggestion:hover { background: var(--surface-2); transform: translateY(-1px); }
+.suggestion .folder-icon { border-radius: 50%; }
+
+/* ---------- Formulário de pasta ---------- */
+.folder-form { display: grid; gap: 20px; }
+.folder-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--folder-color) 22%, var(--surface)), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--folder-color) 30%, transparent);
+  font-weight: 600;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+  transition: background var(--normal);
+}
+.picker { border: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.color-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--folder-color);
+  color: #1c1342;
+  cursor: pointer;
+  transition: transform var(--fast) var(--ease), box-shadow var(--fast);
+}
+.color-swatch:hover { transform: scale(1.1); }
+.color-swatch:has(input:checked) { box-shadow: 0 0 0 3px var(--bg-1), 0 0 0 5px var(--folder-color); }
+.color-swatch:has(input:focus-visible) { box-shadow: var(--ring); }
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+.icon-option {
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(13, 8, 32, 0.4);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--fast), color var(--fast), border-color var(--fast);
+}
+.icon-option:hover { color: var(--text); border-color: var(--border-strong); }
+.icon-option:has(input:checked) {
+  color: var(--folder-color);
+  background: color-mix(in srgb, var(--folder-color) 18%, transparent);
+  border-color: var(--folder-color);
+}
+.icon-option:has(input:focus-visible) { box-shadow: var(--ring); }
