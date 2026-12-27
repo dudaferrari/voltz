@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import { useId, type ComponentProps, type ReactNode, type TextareaHTMLAttributes } from 'react';
 
 interface FieldProps {
   label: string;
@@ -30,7 +30,7 @@ export function Field({ label, error, hint, children }: FieldProps) {
   );
 }
 
-export function TextInput({ className = '', ...props }: InputHTMLAttributes<HTMLInputElement>) {
+export function TextInput({ className = '', ...props }: ComponentProps<'input'>) {
   return <input className={`input ${className}`} {...props} />;
 }
 

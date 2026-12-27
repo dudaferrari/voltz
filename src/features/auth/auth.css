@@ -36,3 +36,13 @@
 .auth-text { color: var(--text-muted); }
 .auth-text strong { color: var(--text); word-break: break-all; }
 .auth-form { display: grid; gap: 16px; text-align: left; margin-top: 4px; }
+.code-input {
+  height: 56px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  padding-left: 0.45em; /* compensa o espaçamento após o último dígito */
+  font-variant-numeric: tabular-nums;
+}
+.code-input::placeholder { color: rgba(169, 159, 214, 0.35); }

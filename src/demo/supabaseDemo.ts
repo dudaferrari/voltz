@@ -142,6 +142,13 @@ const demoClient = {
       await wait();
       return { error: null };
     },
+    // Na demonstração, qualquer código de 6 números entra
+    verifyOtp: async ({ token }: { token: string }) => {
+      await wait();
+      if (!/^\d{6}$/.test(token)) return { error: { message: 'Token has expired or is invalid' } };
+      setLoggedIn(true);
+      return { error: null };
+    },
     signOut: async () => {
       await wait();
       setLoggedIn(false);
